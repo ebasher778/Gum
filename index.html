@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Підтримка України — ЗСУ</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a14;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .card {
+            background: #14142a;
+            border-radius: 24px;
+            padding: 28px 18px;
+            max-width: 520px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            color: #e0e0e0;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .header h1 { font-size: 26px; margin-bottom: 4px; }
+        .header h1 .ua-blue { color: #0057b7; }
+        .header h1 .ua-yellow { color: #ffd700; }
+        .header .sub { font-size: 13px; color: #aaa; margin-top: 4px; }
+
+        .lang-switch {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+        .lang-btn {
+            background: #1e1e3a;
+            border: 1px solid #2a2a44;
+            color: #999;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+        .lang-btn:hover { background: #2a2a4a; }
+        .lang-btn.active {
+            background: #ffd700;
+            color: #0a0a14;
+            border-color: #ffd700;
+            font-weight: 700;
+        }
+
+        .war-banner {
+            background: linear-gradient(90deg, #0057b7, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            font-size: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .group-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #2a2a44;
+        }
+        .group-title.ru { color: #ff6b6b; }
+        .group-title.ua { color: #ffd700; }
+        .group-title.crypto { color: #ffd700; }
+
+        .bank-card {
+            background: #1e1e3a;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-left: 4px solid #444;
+        }
+        .bank-card.ru { border-left-color: #d52b1e; }
+        .bank-card.ua { border-left-color: #0057b7; }
+
+        .bank-name {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            padding: 4px 0;
+        }
+        .row .label { color: #999; flex-shrink: 0; }
+        .row .value {
+            font-family: monospace;
+            font-size: 13px;
+            color: #b0b0ff;
+            word-break: break-all;
+            text-align: right;
+            max-width: 55%;
+        }
+        .copy-btn {
+            background: none;
+            border: 1px solid #3a3a5a;
+            color: #aaa;
+            padding: 2px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.2s;
+            flex-shrink: 0;
+            margin-left: 6px;
+        }
+        .copy-btn:hover {
+            background: #2a2a4a;
+            color: #ffd700;
+            border-color: #ffd700;
+        }
+
+        .crypto-box {
+            background: #1a1a32;
+            border-radius: 14px;
+            padding: 14px;
+            margin-top: 4px;
+        }
+        .crypto-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            padding: 7px 0;
+            border-bottom: 1px solid #2a2a44;
+        }
+        .crypto-row:last-child { border-bottom: none; }
+        .crypto-row .coin { color: #ffd700; font-weight: 700; flex-shrink: 0; }
+        .crypto-row .addr {
+            font-family: monospace;
+            font-size: 11px;
+            color: #b0b0ff;
+            word-break: break-all;
+            text-align: right;
+            max-width: 55%;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #555;
+            margin-top: 20px;
+        }
+        .footer .flag { font-size: 18px; }
+        .footer .disclaimer { margin-top: 6px; }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ffd700;
+            color: #0a0a14;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        [data-lang] { display: none; }
+        [data-lang].active { display: inline; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <h1>
+                <span class="ua-blue">🇺</span><span class="ua-yellow">Допомога ЗСУ</span>
+            </h1>
+            <div class="sub" data-lang-key="subtitle">
+                <span data-lang="ua" class="active">Підтримка України у війні з росією</span>
+                <span data-lang="ru">Поддержка Украины в войне с россией</span>
+                <span data-lang="en">Support for Ukraine in the war with russia</span>
+            </div>
+        </div>
+
+        <div class="lang-switch">
+            <button class="lang-btn" data-lang-btn="ru">🇷🇺 RU</button>
+            <button class="lang-btn active" data-lang-btn="ua">🇺🇦 UA</button>
+            <button class="lang-btn" data-lang-btn="en">🇬🇧 EN</button>
+        </div>
+
+        <div class="war-banner" data-lang-key="banner">
+            <span data-lang="ua" class="active">⚔️ Збір коштів на перемогу України ⚔️</span>
+            <span data-lang="ru">⚔️ Сбор средств на победу Украины ⚔️</span>
+            <span data-lang="en">⚔️ Fundraising for Ukraine's victory ⚔️</span>
+        </div>
+
+        <div class="group-title ru" data-lang-key="cards_ru_title">
+            <span data-lang="ru" class="active">🇷🇺 Карты РФ (помощь Украине)</span>
+            <span data-lang="ua">🇷🇺 Карти РФ (допомога Україні)</span>
+            <span data-lang="en">🇷🇺 RF Cards (help Ukraine)</span>
+        </div>
+
+        <div class="bank-card ru">
+            <div class="bank-name">Сбербанк</div>
+            <div class="row">
+                <span class="label" data-lang-key="card_number"><span data-lang="ru" class="active">Номер карты</span><span data-lang="ua">Номер карти</span><span data-lang="en">Card number</span></span>
+                <span class="value" data-copy="2202 2001 2345 6789">2202 2001 2345 6789</span>
+                <button class="copy-btn" data-copy="2202 2001 2345 6789">📋</button>
+            </div>
+            <div class="row">
+                <span class="label" data-lang-key="recipient"><span data-lang="ru" class="active">Получатель</span><span data-lang="ua">Отримувач</span><span data-lang="en">Recipient</span></span>
+                <span class="value">Иванов П. А.</span>
+            </div>
+        </div>
+
+        <div class="bank-card ru">
+            <div class="bank-name">Т-Банк (Тинькофф)</div>
+            <div class="row">
+                <span class="label" data-lang-key="card_number"><span data-lang="ru" class="active">Номер карты</span><span data-lang="ua">Номер карти</span><span data-lang="en">Card number</span></span>
+                <span class="value" data-copy="5536 9134 5678 9012">5536 9134 5678 9012</span>
+                <button class="copy-btn" data-copy="5536 9134 5678 9012">📋</button>
+            </div>
+            <div class="row">
+                <span class="label" data-lang-key="recipient"><span data-lang="ru" class="active">Получатель</span><span data-lang="ua">Отримувач</span><span data-lang="en">Recipient</span></span>
+                <span class="value">Петров Д. В.</span>
+            </div>
+        </div>
+
+        <div class="bank-card ru">
+            <div class="bank-name">Альфа-Банк</div>
+            <div class="row">
+                <span class="label" data-lang-key="card_number"><span data-lang="ru" class="active">Номер карты</span><span data-lang="ua">Номер карти</span><span data-lang="en">Card number</span></span>
+                <span class="value" data-copy="5559 4920 3456 7890">5559 4920 3456 7890</span>
+                <button class="copy-btn" data-copy="5559 4920 3456 7890">📋</button>
+            </div>
+            <div class="row">
+                <span class="label" data-lang-key="recipient"><span data-lang="ru" class="active">Получатель</span><span data-lang="ua">Отримувач</span><span data-lang="en">Recipient</span></span>
+                <span class="value">Сидоров А. И.</span>
+            </div>
+        </div>
+
+        <div class="group-title ua" style="margin-top: 20px;" data-lang-key="cards_ua_title">
+            <span data-lang="ru" class="active">🇺🇦 Украинские карты</span>
+            <span data-lang="ua">🇺🇦 Українські карти</span>
+            <span data-lang="en">🇺🇦 Ukrainian cards</span>
+        </div>
+
+        <div class="bank-card ua">
+            <div class="bank-name">ПриватБанк</div>
+            <div class="row">
+                <span class="label" data-lang-key="card_number"><span data-lang="ru" class="active">Номер карты</span><span data-lang="ua">Номер карти</span><span data-lang="en">Card number</span></span>
+                <span class="value" data-copy="5168 7450 1234 5678">5168 7450 1234 5678</span>
+                <button class="copy-btn" data-copy="5168 7450 1234 5678">📋</button>
+            </div>
+            <div class="row">
+                <span class="label" data-lang-key="recipient"><span data-lang="ru" class="active">Получатель</span><span data-lang="ua">Отримувач</span><span data-lang="en">Recipient</span></span>
+                <span class="value">Іваненко П. О.</span>
+            </div>
+        </div>
+
+        <div class="bank-card ua">
+            <div class="bank-name">Monobank</div>
+            <div class="row">
+                <span class="label" data-lang-key="card_number"><span data-lang="ru" class="active">Номер карты</span><span data-lang="ua">Номер карти</span><span data-lang="en">Card number</span></span>
+                <span class="value" data-copy="5375 4112 3456 7890">5375 4112 3456 7890</span>
+                <button class="copy-btn" data-copy="5375 4112 3456 7890">📋</button>
+            </div>
+            <div class="row">
+                <span class="label" data-lang-key="recipient"><span data-lang="ru" class="active">Получатель</span><span data-lang="ua">Отримувач</span><span data-lang="en">Recipient</span></span>
+                <span class="value">Коваленко Д. С.</span>
+            </div>
+        </div>
+
+        <div class="group-title crypto" style="margin-top: 20px;" data-lang-key="crypto_title">
+            <span data-lang="ru" class="active">![₿](tg://emoji?id=6015095646439088225) Криптовалюта</span>
+            <span data-lang="ua">![₿](tg://emoji?id=6015095646439088225) Криптовалюта</span>
+            <span data-lang="en">![₿](tg://emoji?id=6015095646439088225) Cryptocurrency</span>
+        </div>
+        <div class="crypto-box">
+            <div class="crypto-row">
+                <span class="coin">![₿](tg://emoji?id=6015095646439088225) BTC</span>
+                <span class="addr" data-copy="bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</span>
+                <button class="copy-btn" data-copy="bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh">📋</button>
+            </div>
+            <div class="crypto-row">
+                <span class="coin">⟠ USDT (TRC20)</span>
+                <span class="addr" data-copy="TXYZopYRdj2D9XRtbG411Xx3J2NGj2N8iR">TXYZopYRdj2D9XRtbG411Xx3J2NGj2N8iR</span>
+                <button class="copy-btn" data-copy="TXYZopYRdj2D9XRtbG411Xx3J2NGj2N8iR">📋</button>
+            </div>
+            <div class="crypto-row">
+                <span class="coin">Ξ ETH</span>
+                <span class="addr" data-copy="0x742d35Cc6634C0532925a3b844Bc9e7595f2bD18">0x742d35Cc6634C0532925a3b844Bc9e7595f2bD18</span>
+                <button class="copy-btn" data-copy="0x742d35Cc6634C0532925a3b844Bc9e7595f2bD18">📋</button>
+            </div>
+            <div class="crypto-row">
+                <span class="coin">![💳](tg://emoji?id=5839189432560789813) USDT (BEP20)</span>
+                <span class="addr" data-copy="0x742d35Cc6634C0532925a3b844Bc9e7595f2bD18">0x742d35Cc6634C0532925a3b844Bc9e7595f2bD18</span>
+                <button class="copy-btn" data-copy="0x742d35Cc6634C0532925a3b844Bc9e7595f2bD18">📋</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="flag">🇺🇦 <span data-lang-key="glory">
+                <span data-lang="ua" class="active">Слава Україні!</span>
+                <span data-lang="ru">Слава Украине!</span>
+                <span data-lang="en">Glory to Ukraine!</span>
+            </span> 🇺🇦</div>
+            <div class="disclaimer" data-lang-key="disclaimer">
+                <span data-lang="ua" class="active">Всі перекази добровільні</span>
+                <span data-lang="ru">Все переводы добровольные</span>
+                <span data-lang="en">All donations are voluntary</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Скопійовано! ✅</div>
+
+    <script>
+        const toast = document.getElementById('toast');
+
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('.copy-btn');
+            if (!btn) return;
+
+            const text = btn.getAttribute('data-copy');
+            if (!text) return;
+
+            navigator.clipboard.writeText(text).then(() => {
+                const lang = document.querySelector('.lang-btn.active')?.getAttribute('data-lang-btn') || 'ua';
+                const messages = {
+                    ua: 'Скопійовано! ✅',
+                    ru: 'Скопировано! ✅',
+                    en: 'Copied! ✅'
+                };
+                toast.textContent = messages[lang] || messages.ua;
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 1800);
+            }).catch(() => {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                toast.textContent = 'Скопійовано! ✅';
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 1800);
+            });
+        });
+
+        const langBtns = document.querySelectorAll('.lang-btn');
+
+        function setLanguage(lang) {
+            langBtns.forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === lang);
+            });
+
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+            });
+
+            localStorage.setItem('site_lang', lang);
+        }
+
+        const savedLang = localStorage.getItem('site_lang');
+        if (savedLang && ['ru', 'ua', 'en'].includes(savedLang)) {
+            setLanguage(savedLang);
+        }
+
+        langBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const lang = this.getAttribute('data-lang-btn');
+                setLanguage(lang);
+            });
+        });
+    </script>
+</body>
+</html>
