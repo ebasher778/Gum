@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Підтримка України — ЗСУ</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a14;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .card {
+            background: #14142a;
+            border-radius: 24px;
+            padding: 28px 18px;
+            max-width: 520px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            color: #e0e0e0;
+            position: relative;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+            cursor: default;
+        }
+        .header h1 {
+            font-size: 26px;
+            margin-bottom: 4px;
+            user-select: none;
+        }
+        .header h1 .ua-blue { color: #0057b7; }
+        .header h1 .ua-yellow { color: #ffd700; }
+        .header .sub { font-size: 13px; color: #aaa; margin-top: 4px; }
+
+        .lang-switch {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+        .lang-btn {
+            background: #1e1e3a;
+            border: 1px solid #2a2a44;
+            color: #999;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+        .lang-btn:hover { background: #2a2a4a; }
+        .lang-btn.active {
+            background: #ffd700;
+            color: #0a0a14;
+            border-color: #ffd700;
+            font-weight: 700;
+        }
+
+        .war-banner {
+            background: linear-gradient(90deg, #0057b7, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            font-size: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .mission {
+            background: linear-gradient(135deg, #1a1a3a, #0d0d20);
+            border: 1px solid #ffd70033;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        .mission h2 {
+            font-size: 15px;
+            color: #ffd700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .mission p {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #ccc;
+        }
+
+        .group-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #2a2a44;
+        }
+        .group-title.ru { color: #ff6b6b; }
+        .group-title.ua { color: #ffd700; }
+        .group-title.crypto { color: #ffd700; }
+
+        .bank-card {
+            background: #1e1e3a;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-left: 4px solid #444;
+        }
+        .bank-card.ru { border-left-color: #d52b1e; }
+        .bank-card.ua { border-left-color: #0057b7; }
+
+        .bank-name {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            padding: 4px 0;
+        }
+        .row .label { color: #999; flex-shrink: 0; }
+        .row .value {
+            font-family: monospace;
+            font-size: 13px;
+            color: #b0b0ff;
+            word-break: break-all;
+            text-align: right;
+            max-width: 55%;
+        }
+        .copy-btn {
+            background: none;
+            border: 1px solid #3a3a5a;
+            color: #aaa;
+            padding: 2px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.2s;
+            flex-shrink: 0;
+            margin-left: 6px;
+        }
+        .copy-btn:hover {
+            background: #2a2a4a;
+            color: #ffd700;
+            border-color: #ffd700;
+        }
+
+        .crypto-box {
+            background: #1a1a32;
+            border-radius: 14px;
+            padding: 14px;
+            margin-top: 4px;
+        }
+        .crypto-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            padding: 7px 0;
+            border-bottom: 1px solid #2a2a44;
+        }
+        .crypto-row:last-child { border-bottom: none; }
+        .crypto-row .coin { color: #ffd700; font-weight: 700; flex-shrink: 0; }
+        .crypto-row .addr {
+            font-family: monospace;
+            font-size: 11px;
+            color: #b0b0ff;
+            word-break: break-all;
+            text-align: right;
+            max-width: 55%;
+        }
+
+        .share-section {
+            text-align: center;
+            margin: 20px 0 10px;
+        }
+        .share-btn {
+            background: linear-gradient(135deg, #0057b7, #ffd700);
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.25);
+            width: 100%;
+            max-width: 300px;
+        }
+        .share-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 30px rgba(255, 215, 0, 0.4);
+        }
+        .share-btn:active { transform: scale(0.97); }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #555;
+            margin-top: 20px;
+        }
+        .footer .flag { font-size: 18px; cursor: default; }
+        .footer .disclaimer { margin-top: 6px; }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ffd700;
+            color: #0a0a14;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        [data-lang] { display: none; }
+        [data-lang].active { display: inline; }
+
+        /* ===== АДМИНКА ===== */
+        .admin-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .admin-overlay.open { display: flex; }
+        .admin-panel {
+            background: #14142a;
+            border-radius: 20px;
+            padding: 28px 22px;
+            max-width: 560px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            color: #e0e0e0;
+            border: 1px solid #ffd70044;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+        }
+        .admin-panel h2 {
+            color: #ffd700;
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .admin-panel h2 .close-admin {
+            background: none;
+            border: none;
+            color: #ff6b6b;
+            font-size: 24px;
+            cursor: pointer;
+            margin-left: auto;
+        }
+        .admin-section {
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #2a2a44;
+        }
+        .admin-section:last-child { border-bottom: none; }
+        .admin-section h3 {
+            font-size: 14px;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        .admin-field {
+            margin-bottom: 10px;
+        }
+        .admin-field label {
+            display: block;
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 3px;
+        }
+        .admin-field input, .admin-field textarea {
+            width: 100%;
+            background: #1e1e3a;
+            border: 1px solid #2a2a44;
+            color: #e0e0e0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: inherit;
+        }
+        .admin-field textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+        .admin-field input:focus, .admin-field textarea:focus {
+            outline: none;
+            border-color: #ffd700;
+        }
+        .admin-save-btn {
+            background: #ffd700;
+            color: #0a0a14;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+        .admin-save-btn:hover { background: #ffe44d; }
+        .admin-status {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 8px;
+            min-height: 20px;
+        }
+        .admin-status.ok { color: #4caf50; }
+        .admin-status.err { color: #ff5252; }
+        .admin-login-form {
+            text-align: center;
+            padding: 20px 0;
+        }
+        .admin-login-form input {
+            background: #1e1e3a;
+            border: 1px solid #2a2a44;
+            color: #e0e0e0;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 15px;
+            width: 200px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .admin-login-form input:focus { outline: none; border-color: #ffd700; }
+        .admin-login-form button {
+            background: #ffd700;
+            color: #0a0a14;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .admin-login-form .error { color: #ff5252; font-size: 13px; margin-top: 6px; }
+        .admin-login-hint {
+            font-size: 11px;
+            color: #555;
+            margin-top: 10px;
+        }
+        .admin-badge {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-size: 10px;
+            color: #333;
+            cursor: default;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header" id="adminTrigger">
+            <h1>
+                <span class="ua-blue">🇺</span><span class="ua-yellow">Допомога ЗСУ</span>
+            </h1>
+            <div class="sub" data-lang-key="subtitle">
+                <span data-lang="ua" class="active">Підтримка України у війні з росією</span>
+                <span data-lang="ru">Поддержка Украины в войне с россией</span>
+                <span data-lang="en">Support for Ukraine in the war with russia</span>
+            </div>
+        </div>
+
+        <div class="lang-switch">
+            <button class="lang-btn" data-lang-btn="ru">🇷🇺 RU</button>
+            <button class="lang-btn active" data-lang-btn="ua">🇺🇦 UA</button>
+            <button class="lang-btn" data-lang-btn="en">🇬🇧 EN</button>
+        </div>
+
+        <div class="war-banner" data-lang-key="banner">
+            <span data-lang="ua" class="active">⚔️ Збір коштів на перемогу України ⚔️</span>
+            <span data-lang="ru">⚔️ Сбор средств на победу Украины ⚔️</span>
+            <span data-lang="en">⚔️ Fundraising for Ukraine's victory ⚔️</span>
+        </div>
+
+        <div class="mission" id="missionBlock">
+            <h2>![🎯](tg://emoji?id=5839017698293456317) Для чого цей збір</h2>
+            <p id="missionText">
+                <span data-lang="ua" class="active">
+                    Цей збір — на потреби <strong>Збройних Сил України</strong>. 
+                    Кошти йдуть на закупівлю обладнання, амуніції, техніки та всього необхідного 
+                    для наших захисників на передовій. Кожна гривня наближає перемогу.
+                </span>
+                <span data-lang="ru">
+                    Этот сбор — на нужды <strong>                    Вооруженных Сил Украины</strong>. 
+                    Средства идут на закупку оборудования, амуниции, техники и всего необходимого 
+                    для наших защитников на передовой. Каждая гривна приближает победу.
+                </span>
+                <span data-lang="en">
+                    This fundraiser is for the needs of the <strong>Armed Forces of Ukraine</strong>. 
+                    Funds go towards equipment, gear, vehicles and everything needed 
+                    for our defenders on the front line. Every hryvnia brings victory closer.
+                </span>
+            </p>
+        </div>
+
+        <div class="group-title ru" data-lang-key="cards_ru_title">
+            <span data-lang="ru" class="active">🇷🇺 Карты РФ (помощь Украине)</span>
+            <span data-lang="ua">🇷🇺 Карти РФ (допомога Україні)</span>
+            <span data-lang="en">🇷🇺 RF Cards (help Ukraine)</span>
+        </div>
+
+        <div class="bank-card ru" data-card="sber">
+            <div class="bank-name" id="sberName">Сбербанк</div>
+            <div class="row">
+                <span class="label">Номер карты</span>
+                <span class="value" id="sberCard">2202 2001 2345 6789</span>
+                <button class="copy-btn" data-copy="2202 2001 2345 6789">📋</button>
+            </div>
+            <div class="row">
+                <span class="label">Получатель</span>
+                <span class="value" id="sberRecipient">Иванов П. А.</span>
+            </div>
+        </div>
+
+        <div class="bank-card ru" data-card="tbank">
+            <div class="bank-name" id="tbankName">Т-Банк (Тинькофф)</div>
+            <div class="row">
+                <span class="label">Номер карты</span>
+                <span class="value" id="tbankCard">5536 9134 5678 9012</span>
+                <button class="copy-btn" data-copy="5536 9134 5678 9012">📋</button>
+            </div>
+            <div class="row">
+                <span class="label">Получатель</span>
+                <span class="value" id="tbankRecipient">Петров Д. В.</span>
+            </div>
+        </div>
+
+        <div class="bank-card ru" data-card="alfa">
+            <div class="bank-name" id="alfaName">Альфа-Банк</div>
+            <div class="row">
+                <span class="label">Номер карты</span>
+                <span class="value" id="alfaCard">5559 4920 3456 7890</span>
+                <button class="copy-btn" data-copy="5559 4920 3456 7890">📋</button>
+            </div>
+            <div class="row">
+                <span class="label">Получатель</span>
+                <span class="value" id="alfaRecipient">Сидоров А. И.</span>
+            </div>
+        </div>
+
+        <div class="group-title ua" style="margin-top: 20px;" data-lang-key="cards_ua_title">
+            <span data-lang="ru" class="active">🇺🇦 Украинские карты</span>
+            <span data-lang="ua">🇺🇦 Українські карти</span>
+            <span data-lang="en">🇺🇦 Ukrainian cards</span>
+        </div>
+
+        <div class="bank-card ua" data-card="privat">
+            <div class="bank-name" id="privatName">ПриватБанк</div>
+            <div class="row">
+                <span class="label">Номер карты</span>
+                <span class="value" id="privatCard">5168 7450 1234 5678</span>
+                <button class="copy-btn" data-copy="5168 7450 1234 5678">📋</button>
+            </div>
+            <div class="row">
+                <span class="label">Получатель</span>
+                <span class="value" id="privatRecipient">Іваненко П. О.</span>
+            </div>
+        </div>
+
+        <div class="bank-card ua" data-card="mono">
+            <div class="bank-name" id="monoName">Monobank</div>
+            <div class="row">
+                <span class="label">Номер карты</span>
+                <span class="value" id="monoCard">5375 4112 3456 7890</span>
+                <button class="copy-btn" data-copy="5375 4112 3456 7890">📋</button>
+            </div>
+            <div class="row">
+                <span class="label">Получатель</span>
+                <span class="value" id="monoRecipient">Коваленко Д. С.</span>
+            </div>
+        </div>
+
+        <div class="group-title crypto" style="margin-top: 20px;" data-lang-key="crypto_title">
+            <span data-lang="ru" class="active">![🪙](tg://emoji?id=5839161098661534795) Криптовалюта</span>
+            <span data-lang="ua">![🪙](tg://emoji?id=6016942383592119520) Криптовалюта</span>
+            <span data-lang="en">![🪙](tg://emoji?id=5839161098661534795) Cryptocurrency</span>
+        </div>
+
+        <div class="crypto-box">
+            <div class="crypto-row">
+                <span class="coin">![₿](tg://emoji?id=6015095646439088225) BTC</span>
+                <span class="addr" id="btcAddr">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</span>
+                <button class="copy-btn" data-copy="bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh">📋</button>
+            </div>
+            <div class="crypto-row">
+                <span class="coin">![💎](tg://emoji?id=5841450543863570785) USDT (TRC20)</span>
+                <span class="addr" id="usdtAddr">TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf</span>
+                <button class="copy-btn" data-copy="TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf">📋</button>
+            </div>
+            <div class="crypto-row">
+                <span class="coin">Ξ ETH</span>
+                <span class="addr" id="ethAddr">0x742d35Cc6634C0532925a3b844Bc9e7595f2bD18</span>
+                <button class="copy-btn" data-copy="0x742d35Cc6634C0532925a3b844Bc9e7595f2bD18">📋</button>
+            </div>
+        </div>
+
+        <div class="share-section">
+            <button class="share-btn" id="shareBtn">
+                📤 <span data-lang-key="share_text">
+                    <span data-lang="ru" class="active">Поделиться</span>
+                    <span data-lang="ua">Поділитися</span>
+                    <span data-lang="en">Share</span>
+                </span>
+            </button>
+        </div>
+
+        <div class="footer">
+            <div class="flag">🇺🇦</div>
+            <div class="disclaimer" data-lang-key="footer_text">
+                <span data-lang="ru" class="active">Слава Украине! 🇺🇦</span>
+                <span data-lang="ua">Слава Україні! 🇺🇦</span>
+                <span data-lang="en">Glory to Ukraine! 🇺🇦</span>
+            </div>
+        </div>
+
+        <div class="admin-badge">![⚙️](tg://emoji?id=5839162885367929977)</div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- ===== АДМИН ОВЕРЛЕЙ ===== -->
+    <div class="admin-overlay" id="adminOverlay">
+        <div class="admin-panel">
+            <h2>
+                ![⚙️](tg://emoji?id=5839162885367929977) Админ-панель
+                <button class="close-admin" id="closeAdminBtn">✕</button>
+            </h2>
+
+            <!-- Логин -->
+            <div id="adminLogin">
+                <div class="admin-login-form">
+                    <p style="color:#aaa;margin-bottom:10px;font-size:14px;">Введите пароль</p>
+                    <input type="password" id="adminPassInput" placeholder="••••••">
+                    <button id="adminLoginBtn">Войти</button>
+                    <div class="error" id="adminLoginError"></div>
+                    <div class="admin-login-hint">Пароль по умолчанию: admin123</div>
+                </div>
+            </div>
+
+            <!-- Панель редактирования -->
+            <div id="adminEditor" style="display:none;">
+                <!-- Миссия -->
+                <div class="admin-section">
+                    <h3>![📝](tg://emoji?id=6017137473891605745) Текст миссии</h3>
+                    <div class="admin-field">
+                        <label>Текст (UA)</label>
+                        <textarea id="editMissionUa">Цей збір — на потреби Збройних Сил України. Кошти йдуть на закупівлю обладнання, амуніції, техніки та всього необхідного для наших захисників на передовій. Кожна гривня наближає перемогу.</textarea>
+                    </div>
+                    <div class="admin-field">
+                        <label>Текст (RU)</label>
+                        <textarea id="editMissionRu">Этот сбор — на нужды Вооруженных Сил Украины. Средства идут на закупку оборудования, амуниции, техники и всего необходимого для наших защитников на передовой. Каждая гривна приближает победу.</textarea>
+                    </div>
+                    <div class="admin-field">
+                        <label>Текст (EN)</label>
+                        <textarea id="editMissionEn">This fundraiser is for the needs of the Armed Forces of Ukraine. Funds go towards equipment, gear, vehicles and everything needed for our defenders on the front line. Every hryvnia brings victory closer.</textarea>
+                    </div>
+                </div>
+
+                <!-- Сбер -->
+                <div class="admin-section">
+                    <h3>![🏦](tg://emoji?id=6016901577107839515) Сбербанк</h3>
+                    <div class="admin-field"><label>Название</label><input type="text" id="editSberName" value="Сбербанк"></div>
+                    <div class="admin-field"><label>Номер карты</label><input type="text" id="editSberCard" value="2202 2001 2345 6789"></div>
+                    <div class="admin-field"><label>Получатель</label><input type="text" id="editSberRecipient" value="Иванов П. А."></div>
+                </div>
+
+                <!-- Т-Банк -->
+                <div class="admin-section">
+                    <h3>![🏦](tg://emoji?id=6016901577107839515) Т-Банк</h3>
+                    <div class="admin-field"><label>Название</label><input type="text" id="editTbankName" value="Т-Банк (Тинькофф)"></div>
+                    <div class="admin-field"><label>Номер карты</label><input type="text" id="editTbankCard" value="5536 9134 5678 9012"></div>
+                    <div class="admin-field"><label>Получатель</label><input type="text" id="editTbankRecipient" value="Петров Д. В."></div>
+                </div>
+
+                <!-- Альфа -->
+                <div class="admin-section">
+                    <h3>![🏦](tg://emoji?id=6016901577107839515) Альфа-Банк</h3>
+                    <div class="admin-field"><label>Название</label><input type="text" id="editAlfaName" value="Альфа-Банк"></div>
+                    <div class="admin-field"><label>Номер карты</label><input type="text" id="editAlfaCard" value="5559 4920 3456 7890"></div>
+                    <div class="admin-field"><label>Получатель</label><input type="text" id="editAlfaRecipient" value="Сидоров А. И."></div>
+                </div>
+
+                <!-- Приват -->
+                <div class="admin-section">
+                    <h3>![🏦](tg://emoji?id=6016901577107839515) ПриватБанк</h3>
+                    <div class="admin-field"><label>Название</label><input type="text" id="editPrivatName" value="ПриватБанк"></div>
+                    <div class="admin-field"><label>Номер карты</label><input type="text" id="editPrivatCard" value="5168 7450 1234 5678"></div>
+                    <div class="admin-field"><label>Получатель</label><input type="text" id="editPrivatRecipient" value="Іваненко П. О."></div>
+                </div>
+
+                <!-- Моно -->
+                <div class="admin-section">
+                    <h3>![🏦](tg://emoji?id=6016901577107839515) Monobank</h3>
+                    <div class="admin-field"><label>Название</label><input type="text" id="editMonoName" value="Monobank"></div>
+                    <div class="admin-field"><label>Номер карты</label><input type="text" id="editMonoCard" value="5375 4112 3456 7890"></div>
+                    <div class="admin-field"><label>Получатель</label><input type="text" id="editMonoRecipient" value="Коваленко Д. С."></div>
+                </div>
+
+                <!-- Крипта -->
+                <div class="admin-section">
+                    <h3>![🪙](tg://emoji?id=5839161098661534795) Криптовалюта</h3>
+                    <div class="admin-field"><label>BTC адрес</label><input type="text" id="editBtc" value="bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh"></div>
+                    <div class="admin-field"><label>USDT (TRC20) адрес</label><input type="text" id="editUsdt" value="TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf"></div>
+                    <div class="admin-field"><label>ETH адрес</label><input type="text" id="editEth" value="0x742d35Cc6634C0532925a3b844Bc9e7595f2bD18"></div>
+                </div>
+
+                <!-- Пароль -->
+                <div class="admin-section">
+                    <h3>🔑 Смена пароля админки</h3>
+                    <div class="admin-field"><label>Новый пароль</label><input type="text" id="editAdminPass" value="admin123"></div>
+                </div>
+
+                <button class="admin-save-btn" id="adminSaveBtn">💾 Сохранить все изменения</button>
+                <div class="admin-status" id="adminStatus"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  СОСТОЯНИЕ
+        // ============================================================
+        let adminPassword = localStorage.getItem('admin_pass') || 'admin123';
+        let isAdminLoggedIn = false;
+        let clickCount = 0;
+        let clickTimer = null;
+
+        // ============================================================
+        //  ЗАГРУЗКА СОХРАНЁННЫХ ДАННЫХ
+        // ============================================================
+        function loadSavedData() {
+            const fields = [
+                { key: 'sberName', el: 'sberName' },
+                { key: 'sberCard', el: 'sberCard' },
+                { key: 'sberRecipient', el: 'sberRecipient' },
+                { key: 'tbankName', el: 'tbankName' },
+                { key: 'tbankCard', el: 'tbankCard' },
+                { key: 'tbankRecipient', el: 'tbankRecipient' },
+                { key: 'alfaName', el: 'alfaName' },
+                { key: 'alfaCard', el: 'alfaCard' },
+                { key: 'alfaRecipient', el: 'alfaRecipient' },
+                { key: 'privatName', el: 'privatName' },
+                { key: 'privatCard', el: 'privatCard' },
+                { key: 'privatRecipient', el: 'privatRecipient' },
+                { key: 'monoName', el: 'monoName' },
+                { key: 'monoCard', el: 'monoCard' },
+                { key: 'monoRecipient', el: 'monoRecipient' },
+                { key: 'btcAddr', el: 'btcAddr' },
+                { key: 'usdtAddr', el: 'usdtAddr' },
+                { key: 'ethAddr', el: 'ethAddr' },
+                { key: 'missionUa', el: null },
+                { key: 'missionRu', el: null },
+                { key: 'missionEn', el: null },
+            ];
+
+fields.forEach(f => {
+                const saved = localStorage.getItem(f.key);
+                if (saved && f.el) {
+                    document.getElementById(f.el).textContent = saved;
+                }
+            });
+
+            // Миссия
+            const savedUa = localStorage.getItem('missionUa');
+            const savedRu = localStorage.getItem('missionRu');
+            const savedEn = localStorage.getItem('missionEn');
+            if (savedUa) {
+                const spans = document.querySelectorAll('#missionText [data-lang="ua"]');
+                spans.forEach(s => s.innerHTML = savedUa);
+            }
+            if (savedRu) {
+                const spans = document.querySelectorAll('#missionText [data-lang="ru"]');
+                spans.forEach(s => s.innerHTML = savedRu);
+            }
+            if (savedEn) {
+                const spans = document.querySelectorAll('#missionText [data-lang="en"]');
+                spans.forEach(s => s.innerHTML = savedEn);
+            }
+
+            // Обновляем data-copy у кнопок
+            document.querySelectorAll('[data-copy]').forEach(btn => {
+                const id = btn.getAttribute('data-copy-id');
+                if (id) {
+                    const val = document.getElementById(id)?.textContent;
+                    if (val) btn.setAttribute('data-copy', val);
+                }
+            });
+        }
+
+        // Привязка data-copy-id к кнопкам
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            const parent = btn.closest('.bank-card') || btn.closest('.crypto-row');
+            if (parent) {
+                const valEl = parent.querySelector('.value, .addr');
+                if (valEl && valEl.id) {
+                    btn.setAttribute('data-copy-id', valEl.id);
+                }
+            }
+        });
+
+        loadSavedData();
+
+        // ============================================================
+        //  КОПИРОВАНИЕ
+        // ============================================================
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('.copy-btn');
+            if (!btn) return;
+            const text = btn.getAttribute('data-copy');
+            if (!text) return;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast('✅ Скопировано');
+                }).catch(() => {
+                    fallbackCopy(text);
+                });
+            } else {
+                fallbackCopy(text);
+            }
+        });
+
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('✅ Скопировано');
+            } catch (e) {
+                showToast('❌ Ошибка');
+            }
+            document.body.removeChild(ta);
+        }
+
+        // ============================================================
+        //  ПОДЕЛИТЬСЯ
+        // ============================================================
+        document.getElementById('shareBtn').addEventListener('click', function() {
+            const url = window.location.href;
+            const title = 'Допомога ЗСУ — Збір на потреби армії';
+            const text = '🇺🇦 Сбор на нужды ВСУ. Каждая гривна приближает победу!';
+
+            if (navigator.share) {
+                navigator.share({ title, text, url }).catch(() => {});
+            } else {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(() => {
+                        showToast('🔗 Ссылка скопирована');
+                    });
+                } else {
+                    fallbackCopy(url);
+                    showToast('🔗 Ссылка скопирована');
+                }
+            }
+        });
+
+        // ============================================================
+        //  TOAST
+        // ============================================================
+        function showToast(text) {
+            const el = document.getElementById('toast');
+            el.textContent = text;
+            el.classList.add('show');
+            clearTimeout(el._timeout);
+            el._timeout = setTimeout(() => el.classList.remove('show'), 2500);
+        }
+
+        // ============================================================
+        //  ПЕРЕКЛЮЧЕНИЕ ЯЗЫКОВ
+        // ============================================================
+        const langBtns = document.querySelectorAll('[data-lang-btn]');
+        const allLangElements = document.querySelectorAll('[data-lang]');
+
+        function setLanguage(lang) {
+            langBtns.forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === lang);
+            });
+            allLangElements.forEach(el => {
+                el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+            });
+            localStorage.setItem('site_lang', lang);
+        }
+
+        langBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                setLanguage(this.getAttribute('data-lang-btn'));
+            });
+        });
+
+        const savedLang = localStorage.getItem('site_lang');
+        if (savedLang && ['ua', 'ru', 'en'].includes(savedLang)) {
+            setLanguage(savedLang);
+        }
+
+        // ============================================================
+        //  АДМИНКА — ВХОД ПО 5 КЛИКАМ
+        // ============================================================
+        document.getElementById('adminTrigger').addEventListener('click', function() {
+            clickCount++;
+            if (clickTimer) clearTimeout(clickTimer);
+            clickTimer = setTimeout(() => { clickCount = 0; }, 1000);
+            if (clickCount >= 5) {
+                clickCount = 0;
+                document.getElementById('adminOverlay').classList.add('open');
+                document.getElementById('adminLogin').style.display = 'block';
+                document.getElementById('adminEditor').style.display = 'none';
+                document.getElementById('adminPassInput').value = '';
+                document.getElementById('adminLoginError').textContent = '';
+                // Загружаем текущие значения в поля
+                loadAdminFields();
+            }
+        });
+
+        document.getElementById('closeAdminBtn').addEventListener('click', function() {
+            document.getElementById('adminOverlay').classList.remove('open');
+        });
+
+        // Клик по оверлею для закрытия
+        document.getElementById('adminOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('open');
+            }
+        });
+
+        // ============================================================
+        //  ЛОГИН В АДМИНКУ
+        // ============================================================
+        document.getElementById('adminLoginBtn').addEventListener('click', function() {
+            const pass = document.getElementById('adminPassInput').value;
+            if (pass === adminPassword) {
+                isAdminLoggedIn = true;
+                document.getElementById('adminLogin').style.display = 'none';
+                document.getElementById('adminEditor').style.display = 'block';
+                document.getElementById('adminLoginError').textContent = '';
+            } else {
+                document.getElementById('adminLoginError').textContent = '❌ Неверный пароль';
+            }
+        });
+
+        document.getElementById('adminPassInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('adminLoginBtn').click();
+            }
+        });
+
+        // ============================================================
+        //  ЗАГРУЗКА ПОЛЕЙ АДМИНКИ
+        // ============================================================
+        function loadAdminFields() {
+            const mUa = localStorage.getItem('missionUa');
+            const mRu = localStorage.getItem('missionRu');
+            const mEn = localStorage.getItem('missionEn');
+
+            document.getElementById('editMissionUa').value = mUa || 'Цей збір — на потреби Збройних Сил України. Кошти йдуть на закупівлю обладнання, амуніції, техніки та всього необхідного для наших захисників на передовій. Кожна гривня наближає перемогу.';
+            document.getElementById('editMissionRu').value = mRu || 'Этот сбор — на нужды Вооруженных Сил Украины. Средства идут на закупку оборудования, амуниции, техники и всего необходимого для наших защитников на передовой. Каждая гривна приближает победу.';
+            document.getElementById('editMissionEn').value = mEn || 'This fundraiser is for the needs of the Armed Forces of Ukraine. Funds go towards equipment, gear, vehicles and everything needed for our defenders on the front line. Every hryvnia brings victory closer.';
+
+            document.getElementById('editSberName').value = document.getElementById('sberName').textContent;
+            document.getElementById('editSberCard').value = document.getElementById('sberCard').textContent;
+            document.getElementById('editSberRecipient').value = document.getElementById('sberRecipient').textContent;
+            document.getElementById('editTbankName').value = document.getElementById('tbankName').textContent;
+            document.getElementById('editTbankCard').value = document.getElementById('tbankCard').textContent;
+            document.getElementById('editTbankRecipient').value = document.getElementById('tbankRecipient').textContent;
+            document.getElementById('editAlfaName').value = document.getElementById('alfaName').textContent;
+            document.getElementById('editAlfaCard').value = document.getElementById('alfaCard').textContent;
+            document.getElementById('editAlfaRecipient').value = document.getElementById('alfaRecipient').textContent;
+            document.getElementById('editPrivatName').value = document.getElementById('privatName').textContent;
+            document.getElementById('editPrivatCard').value = document.getElementById('privatCard').textContent;
+            document.getElementById('editPrivatRecipient').value = document.getElementById('privatRecipient').textContent;
+            document.getElementById('editMonoName').value = document.getElementById('monoName').textContent;
+            document.getElementById('editMonoCard').value = document.getElementById('monoCard').textContent;
+            document.getElementById('editMonoRecipient').value = document.getElementById('monoRecipient').textContent;
+            document.getElementById('editBtc').value = document.getElementById('btcAddr').textContent;
+            document.getElementById('editUsdt').value = document.getElementById('usdtAddr').textContent;
+            document.getElementById('editEth').value = document.getElementById('ethAddr').textContent;
+            document.getElementById('editAdminPass').value = adminPassword;
+        }
+
+        // ============================================================
+        //  СОХРАНЕНИЕ
+        // ============================================================
+        document.getElementById('adminSaveBtn').addEventListener('click', function() {
+            const status = document.getElementById('adminStatus');
+
+            // Миссия
+            const missionUa = document.getElementById('editMissionUa').value;
+            const missionRu = document.getElementById('editMissionRu').value;
+            const missionEn = document.getElementById('editMissionEn').value;
+
+            localStorage.setItem('missionUa', missionUa);
+            localStorage.setItem('missionRu', missionRu);
+            localStorage.setItem('missionEn', missionEn);
+
+            document.querySelectorAll('#missionText [data-lang="ua"]').forEach(s => s.innerHTML = missionUa);
+            document.querySelectorAll('#missionText [data-lang="ru"]').forEach(s => s.innerHTML = missionRu);
+            document.querySelectorAll('#missionText [data-lang="en"]').forEach(s => s.innerHTML = missionEn);
+
+            // Карты
+            const cardFields = [
+                { key: 'sberName', el: 'sberName', edit: 'editSberName' },
+                { key: 'sberCard', el: 'sberCard', edit: 'editSberCard' },
+                { key: 'sberRecipient', el: 'sberRecipient', edit: 'editSberRecipient' },
+                { key: 'tbankName', el: 'tbankName', edit: 'editTbankName' },
+                { key: 'tbankCard', el: 'tbankCard', edit: 'editTbankCard' },
+                { key: 'tbankRecipient', el: 'tbankRecipient', edit: 'editTbankRecipient' },
+                { key: 'alfaName', el: 'alfaName', edit: 'editAlfaName' },
+                { key: 'alfaCard', el: 'alfaCard', edit: 'editAlfaCard' },
+                { key: 'alfaRecipient', el: 'alfaRecipient', edit: 'editAlfaRecipient' },
+                { key: 'privatName', el: 'privatName', edit: 'editPrivatName' },
+                { key: 'privatCard', el: 'privatCard', edit: 'editPrivatCard' },
+                { key: 'privatRecipient', el: 'privatRecipient', edit: 'editPrivatRecipient' },
+                { key: 'monoName', el: 'monoName', edit: 'editMonoName' },
+                { key: 'monoCard', el: 'monoCard', edit: 'editMonoCard' },
+                { key: 'monoRecipient', el: 'monoRecipient', edit: 'editMonoRecipient' },
+                { key: 'btcAddr', el: 'btcAddr', edit: 'editBtc' },
+                { key: 'usdtAddr', el: 'usdtAddr', edit: 'editUsdt' },
+                { key: 'ethAddr', el: 'ethAddr', edit: 'editEth' },
+            ];
+
+            cardFields.forEach(f => {
+                const val = document.getElementById(f.edit).value;
+                localStorage.setItem(f.key, val);
+                document.getElementById(f.el).textContent = val;
+            });
+
+            // Обновляем data-copy
+            document.querySelectorAll('[data-copy-id]').forEach(btn => {
+                const id = btn.getAttribute('data-copy-id');
+                const el = document.getElementById(id);
+                if (el) btn.setAttribute('data-copy', el.textContent);
+            });
+
+            // Пароль
+            const newPass = document.getElementById('editAdminPass').value;
+            if (newPass && newPass !== adminPassword) {
+                adminPassword = newPass;
+                localStorage.setItem('admin_pass', newPass);
+            }
+
+            status.textContent = '✅ Все изменения сохранены!';
+            status.className = 'admin-status ok';
+            setTimeout(() => { status.textContent = ''; }, 3000);
+        });
+    </script>
+</body>
+</html>
